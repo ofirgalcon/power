@@ -12,8 +12,7 @@ $(document).on('appReady', function(){
             $('#power-msg').text(i18n.t('no_data'));
 
             // Update the tab battery percent
-            $('#battery-cnt').empty().hide()
-                .removeClass('alert-success alert-warning alert-danger alert-info');
+            $('#battery-cnt').text('').hide();
 
         } else {
 
@@ -97,8 +96,7 @@ $(document).on('appReady', function(){
 
                 } else if (prop == 'condition' && d[prop] == ''){
                     // No battery — clear Show badge so reveal cannot resurrect it
-                    $('#battery-cnt').empty().hide()
-                        .removeClass('alert-success alert-warning alert-danger alert-info');
+                    $('#battery-cnt').text('').hide();
 
                 // Permanent failure: Yes=danger, No=success
                 } else if((prop == "permanentfailurestatus") && (d[prop] == 1 || d[prop] == "TRUE")){
@@ -172,11 +170,8 @@ $(document).on('appReady', function(){
                     battery_rows = battery_rows + '<tr><th>'+i18n.t('power.'+prop)+'</th><td>'+progressBarHtml(d[prop], 'progress-bar-'+cls, d[prop]+'%')+'</td></tr>';
                     battery_header_percent = progressBarHtml(d[prop], 'progress-bar-'+cls, d[prop]+'%', 'width:190px;display:inline-flex;');
 
-                    // Update the tab battery percent (match progress-bar severity)
-                    var battBadgeClass = d[prop] >= 50 ? 'alert-success' : (d[prop] >= 20 ? 'alert-warning' : 'alert-danger');
+                    // Update the tab battery percent (plain Show-menu text)
                     $('#battery-cnt')
-                        .removeClass('alert-success alert-warning alert-danger alert-info')
-                        .addClass(battBadgeClass)
                         .text(d['current_percent']+"%")
                         .css('display', '');
 
@@ -266,11 +261,8 @@ $(document).on('appReady', function(){
                     battery_rows = battery_rows + '<tr><th>'+i18n.t('power.'+prop)+'</th><td>'+progressBarHtml(d[prop], 'progress-bar-'+cls, d[prop]+'%')+'</td></tr>';
                     ups_header_percent = progressBarHtml(d[prop], 'progress-bar-'+cls, d[prop]+'%', 'width:190px;display:inline-flex;');
 
-                    // Update the tab battery percent (match progress-bar severity)
-                    var upsBadgeClass = d[prop] >= 50 ? 'alert-success' : (d[prop] >= 20 ? 'alert-warning' : 'alert-danger');
+                    // Update the tab battery percent (plain Show-menu text)
                     $('#battery-cnt')
-                        .removeClass('alert-success alert-warning alert-danger alert-info')
-                        .addClass(upsBadgeClass)
                         .text(d["ups_percent"]+"%")
                         .css('display', '');
 
@@ -379,8 +371,7 @@ $(document).on('appReady', function(){
                 || parseInt(d.design_capacity, 10) === 0);
             var hasUps = (d.ups_percent !== undefined && d.ups_percent !== null && d.ups_percent !== '');
             if (noBattery && !hasUps) {
-                $('#battery-cnt').empty().hide()
-                    .removeClass('alert-success alert-warning alert-danger alert-info');
+                $('#battery-cnt').text('').hide();
             }
 
             // Modify the battery table rendering to use a row with columns
@@ -633,9 +624,6 @@ $(document).on('appReady', function(){
         // Fail ≠ no battery: show ? so transient errors don't wipe a good prefetch.
         $('#battery-cnt')
             .text('?')
-            .removeClass('alert-success alert-warning alert-danger alert-info')
-            .addClass('alert-warning')
-            
             .css('display', '');
     });
 });
